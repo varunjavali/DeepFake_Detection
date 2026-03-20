@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────
+# Deepfake Detection System — Python Dependencies
+# ─────────────────────────────────────────────
+# Install with:
+#   pip install -r requirements.txt
+#
+# GPU users (recommended for production):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# CPU-only (development / testing):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# ── Core ML ───────────────────────────────────
+torch>=2.2.0
+torchvision>=0.17.0
+timm>=0.9.16                  # XceptionNet + EfficientNet-B4 architectures
+
+# ── Computer Vision ───────────────────────────
+opencv-python-headless>=4.9.0  # Frame extraction, face detection, preprocessing
+facenet-pytorch>=2.5.3         # MTCNN face detection (most accurate)
+Pillow>=10.2.0                  # Image I/O, EXIF metadata extraction
+
+# ── Numerical / Signal Processing ─────────────
+numpy>=1.26.0
+scipy>=1.12.0                   # FFT utilities (complements NumPy FFT)
+
+# ── API Server ────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0       # ASGI server
+python-multipart>=0.0.9         # File upload support for FastAPI
+
+# ── Utilities ─────────────────────────────────
+exifread>=3.0.0                 # Additional EXIF metadata reading
+tqdm>=4.66.0                    # Progress bars for batch processing
